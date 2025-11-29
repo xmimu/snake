@@ -1,0 +1,29 @@
+[package]
+name = "snake"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name"]
+description = "A classic Snake game built with Bevy game engine"
+keywords = ["game", "snake", "bevy"]
+categories = ["games"]
+
+# Optimize for smaller binary size in release builds
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+# Fast compile times during development
+[profile.dev]
+opt-level = 1
+
+# Optimize dependencies even in debug builds for better performance
+[profile.dev.package."*"]
+opt-level = 3
+
+[dependencies]
+# Bevy game engine - ECS-based game framework
+bevy = "0.17.3"
+
+# Random number generation for food spawning
+rand = "0.9.2"
